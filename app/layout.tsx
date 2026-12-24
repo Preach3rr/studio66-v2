@@ -82,12 +82,15 @@ export const metadata: Metadata = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": "https://studio66photography.ro/#business",
   name: "Studio66 Photography",
+  logo: "https://studio66photography.ro/logo/studio66-social-v2.png",
   image: "https://studio66photography.ro/logo/studio66-social-v2.png",
   url: "https://studio66photography.ro",
   telephone: "+4550172284",
   email: "studio66.photographer@gmail.com",
   areaServed: ["Romania", "Denmark"],
+  knowsLanguage: ["English", "Romanian", "Danish"],
   address: {
     "@type": "PostalAddress",
     addressLocality: "Bucuresti",
@@ -102,9 +105,13 @@ const localBusinessSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://studio66photography.ro/#website",
   name: "Studio66 Photography",
   url: "https://studio66photography.ro",
   inLanguage: ["en", "ro", "da"],
+  publisher: {
+    "@id": "https://studio66photography.ro/#business",
+  },
 };
 
 export default function RootLayout({

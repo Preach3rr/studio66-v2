@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import SeoServicePage from "../../components/SeoServicePage";
 import {
   getRelatedSeoLinks,
-  getLanguageAlternates,
+  getLanguageHreflangs,
   getSeoLandingPage,
   seoLandingPages,
 } from "../../components/seoLandingData";
@@ -32,7 +32,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const languageAlternates = getLanguageAlternates(page.id);
+  const languageAlternates = getLanguageHreflangs(page.id);
 
   return {
     title: page.title,

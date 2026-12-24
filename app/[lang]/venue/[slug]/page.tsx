@@ -4,7 +4,7 @@ import SeoServicePage from "../../../components/SeoServicePage";
 import {
   getRelatedVenueLinks,
   getSeoVenuePage,
-  getVenueLanguageAlternates,
+  getVenueLanguageHreflangs,
   seoVenuePages,
 } from "../../../components/seoVenueData";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
     return {};
   }
 
-  const languageAlternates = getVenueLanguageAlternates(page.id);
+  const languageAlternates = getVenueLanguageHreflangs(page.id);
 
   return {
     title: page.title,

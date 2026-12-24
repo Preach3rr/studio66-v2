@@ -616,6 +616,31 @@ export function getLanguageAlternates(pageId: string): Partial<Record<Locale, st
   }, {});
 }
 
+export function getLanguageHreflangs(pageId: string): Record<string, string> {
+ const matches = pagesById.get(pageId) ?? [];
+ const hreflangs: Record<string, string> = {};
+ const localeCodes: Record<Locale, string> = {
+   ro: "ro-RO",
+   en: "en-US",
+   da: "da-DK",
+ };
+
+ for (const item of matches) {
+   hreflangs[localeCodes[item.lang]] = item.path;
+ }
+
+ const defaultPage =
+   matches.find((item) => item.lang === "en") ??
+   matches.find((item) => item.lang === "ro") ??
+   matches[0];
+
+ if (defaultPage) {
+   hreflangs["x-default"] = defaultPage.path;
+ }
+
+ return hreflangs;
+}
+
 export const seoLandingPages = allPages;
 
 export function getRelatedSeoLinks(page: SeoLandingPage, limit = 8): Array<{ label: string; href: string }> {

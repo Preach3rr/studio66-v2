@@ -346,6 +346,31 @@ export function getVenueLanguageAlternates(pageId: string): Partial<Record<Local
   }, {});
 }
 
+export function getVenueLanguageHreflangs(pageId: string): Record<string, string> {
+  const matches = venueById.get(pageId) ?? [];
+  const hreflangs: Record<string, string> = {};
+  const localeCodes: Record<Locale, string> = {
+    ro: "ro-RO",
+    en: "en-US",
+    da: "da-DK",
+  };
+
+  for (const item of matches) {
+    hreflangs[localeCodes[item.lang]] = item.path;
+  }
+
+  const defaultPage =
+    matches.find((item) => item.lang === "en") ??
+    matches.find((item) => item.lang === "ro") ??
+    matches[0];
+
+  if (defaultPage) {
+    hreflangs["x-default"] = defaultPage.path;
+  }
+
+  return hreflangs;
+}
+
 export function getRelatedVenueLinks(page: SeoVenuePage, limit = 8): Array<{ label: string; href: string }> {
   return seoVenuePages
     .filter((item) => item.lang === page.lang && item.slug !== page.slug)

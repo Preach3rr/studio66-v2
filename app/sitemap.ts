@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import {
-  getLanguageAlternates,
+  getLanguageHreflangs,
   seoLandingPages,
 } from "./components/seoLandingData";
 import {
-  getVenueLanguageAlternates,
+  getVenueLanguageHreflangs,
   seoVenuePages,
 } from "./components/seoVenueData";
 
@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const localizedPages: MetadataRoute.Sitemap = seoLandingPages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     alternates: {
-      languages: absoluteLanguageAlternates(getLanguageAlternates(page.id)),
+      languages: absoluteLanguageAlternates(getLanguageHreflangs(page.id)),
     },
     changeFrequency: "weekly",
     priority: 0.8,
@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const venuePages: MetadataRoute.Sitemap = seoVenuePages.map((page) => ({
     url: `${baseUrl}${page.path}`,
     alternates: {
-      languages: absoluteLanguageAlternates(getVenueLanguageAlternates(page.id)),
+      languages: absoluteLanguageAlternates(getVenueLanguageHreflangs(page.id)),
     },
     changeFrequency: "weekly",
     priority: 0.75,
